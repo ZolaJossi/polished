@@ -1,0 +1,30 @@
+# Decap CMS Configuration
+# For detailed configuration options, see https://decapcms.org/docs/configuration-options/
+
+# Backend connection settings (Git-based CMS)
+backend:
+  name: git-gateway # Connects to Vercel/Netlify Git Gateway for secure logins
+  branch: main
+
+# Folder settings for media assets upload
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+# Content Collections Configuration
+collections:
+  - name: "events"
+    label: "Events"
+    folder: "src/content/events"
+    create: true # Allow non-tech editors to create new events
+    delete: true # Allow deleting events
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename formatting template
+    fields:
+      - { label: "Title", name: "title", widget: "string", hint: "The primary name of the event" }
+      - { label: "Amharic Translation/Subtitle", name: "translation", widget: "string", required: false, hint: "Optional subtitle in Amharic or English" }
+      - { label: "Event Date Display", name: "date", widget: "string", placeholder: "April 10, 2021", hint: "Readable date format" }
+      - { label: "Location/Venue", name: "location", widget: "string", placeholder: "Eliana Hotel, Addis Ababa" }
+      - { label: "Category", name: "category", widget: "string", placeholder: "Corporate Events & Tech Expos" }
+      - { label: "Organizer", name: "organizer", widget: "string", default: "Polished Events" }
+      - { label: "Price / Ticket Type", name: "price", widget: "string", default: "Free Admission" }
+      - { label: "Event Status", name: "status", widget: "select", options: ["Upcoming", "Completed"], default: "Completed" }
+      - { label: "Event Description", name: "desc", widget: "text", hint: "A brief summary of what the event is about" }
