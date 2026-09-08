@@ -2,564 +2,211 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Home" description="POLISHED is a premium event, marketing, and communication consulting firm based in Ethiopia. Delivering exclusive events and extraordinary results.">
+<Layout title="Home">
   <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="hero-glow hero-glow-1"></div>
-    <div class="hero-glow hero-glow-2"></div>
-    <div class="container hero-container animate-fade-in-up">
-      <div class="badge badge-primary">Ethiopia's Leading Event Firm</div>
-      <h1 class="hero-title">
-        Exclusive Events. <br />
-        <span class="text-gradient">Precise Coordination.</span> <br />
-        Extraordinary Results.
-      </h1>
-      <p class="hero-description">
-        We shape your vision into high-impact corporate, governmental, and ceremonial experiences. Managed by passionate professionals from concept to perfection.
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/images/events/gift-habeshaw-6cjlkCwKdhM-unsplash-scaled.jpg" alt="Addis Ababa skyline" />
+    </div>
+    <div class="container hero-content animate-in">
+      <p class="eyebrow">Events · Marketing · Printing</p>
+      <h1>Crafting <em>meaningful</em> experiences that move people</h1>
+      <p>
+        From high-profile government summits to community celebrations, we design and execute events that deliver impact. Based in Addis Ababa, serving Ethiopia and beyond.
       </p>
       <div class="hero-actions">
-        <a href="/contact" class="glow-btn">Start Planning</a>
-        <a href="/services" class="outline-btn">Explore Services</a>
+        <a href="/contact" class="btn btn-sky">Start a conversation</a>
+        <a href="/events" class="btn btn-outline" style="border-color: var(--bone); color: var(--bone);">View our work</a>
       </div>
     </div>
   </section>
 
-  <!-- About Teaser Section -->
-  <section class="teaser-section section-padding">
-    <div class="container teaser-grid">
-      <div class="teaser-text-side">
-        <div class="badge badge-gold">About Us</div>
-        <h2>Who We Are</h2>
-        <p class="teaser-lead">
-          POLISHED is a team of experienced professionals passionate about problem solving and delivering events that live up to our brand name.
-        </p>
-        <p>
-          Our services include strategic advisory and logistics support, complete planning, management, and execution for private and public institutions who need premium event-related services. We take our client's vision as our own and see it through from plan to perfection. With us behind you, you will delight in your event as an esteemed guest.
-        </p>
-        <a href="/about" class="outline-btn teaser-more">Read More About Us</a>
-      </div>
-      <div class="teaser-card-side">
-        <div class="glass-card stat-card">
-          <div class="stat-num text-gradient">100%</div>
-          <div class="stat-label">Execution Precision</div>
-        </div>
-        <div class="glass-card stat-card animate-float" style="animation-delay: 2s;">
-          <div class="stat-num text-gradient-gold">50+</div>
-          <div class="stat-label">Major Institutional Clients</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Services Section -->
-  <section class="services-teaser-section section-padding">
+  <!-- Metrics / Stats Bar -->
+  <section class="section" style="padding: var(--space-xl) 0;">
     <div class="container">
-      <div class="section-header">
-        <div class="badge badge-primary">What We Do</div>
-        <h2>Our Core Expertise</h2>
-        <p class="section-desc">We deliver customized and excellent event experiences suited for all unique needs.</p>
+      <div class="stats-bar animate-in">
+        <div class="stat">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Events Delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">6</div>
+          <div class="stat-label">Key Clients</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Years Active</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">10K+</div>
+          <div class="stat-label">Attendees Hosted</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section class="section" style="background: #ffffff;">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="eyebrow">What we do</p>
+        <h2>Full-service event management</h2>
+        <p>We handle every detail — from concept and planning through execution and post-event analysis.</p>
       </div>
 
-      <div class="services-teaser-grid">
-        <div class="glass-card service-teaser-card">
-          <div class="service-icon-wrapper">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+      <div class="services-grid">
+        <div class="service-card animate-in delay-1">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
           </div>
           <h3>Exhibitions & Trade Fairs</h3>
-          <p>Proven sales and marketing platforms bringing key stakeholders face-to-face, drawing top enterprises and record visitor footfall.</p>
-          <a href="/services" class="service-link">Learn More &rarr;</a>
+          <p>Custom-built exhibition environments that showcase your brand and drive meaningful engagement with visitors.</p>
         </div>
 
-        <div class="glass-card service-teaser-card">
-          <div class="service-icon-wrapper">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <div class="service-card animate-in delay-2">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
           </div>
           <h3>Conferences & Summits</h3>
-          <p>Outstanding multimedia production with cutting-edge equipment, high-quality agency support, and contemporary production protocols.</p>
-          <a href="/services" class="service-link">Learn More &rarr;</a>
+          <p>Strategic planning and seamless execution of large-scale forums, from stage design to speaker coordination.</p>
         </div>
 
-        <div class="glass-card service-teaser-card">
-          <div class="service-icon-wrapper">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+        <div class="service-card animate-in delay-3">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
           </div>
-          <h3>Brand & Company Launch</h3>
-          <p>Immersive product launch campaigns and events designed to build excitement and educate customers on why your product solves their problem.</p>
-          <a href="/services" class="service-link">Learn More &rarr;</a>
+          <h3>Brand Launches & PR</h3>
+          <p>Creative campaigns and launch events that introduce your brand to the market with lasting impact.</p>
         </div>
       </div>
-      <div class="view-all-services">
-        <a href="/services" class="outline-btn">View All Services</a>
+
+      <div style="text-align: center; margin-top: var(--space-xl);">
+        <a href="/services" class="btn btn-outline">See all services &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Clients Section -->
-  <section class="clients-section section-padding">
+  <!-- Recent Events Portfolio -->
+  <section class="section">
     <div class="container">
       <div class="section-header">
-        <div class="badge badge-gold">Our Clients</div>
-        <h2>Trusted by Industry Leaders</h2>
-        <p class="section-desc">We value all our clients. Here are few of the institutions we have served.</p>
+        <p class="eyebrow">Portfolio</p>
+        <h2>Recent events</h2>
+        <p>A selection of projects we've produced for government agencies, corporations, and community organizations.</p>
       </div>
 
-      <div class="clients-grid">
-        <div class="client-card">
-          <div class="client-placeholder">
-            <span class="client-name">Addis Ababa City Admin</span>
-            <span class="client-sub">Mayor's Office</span>
+      <div class="events-grid">
+        <div class="event-card animate-in delay-1">
+          <div class="event-card-body">
+            <div class="event-card-meta">
+              <span class="event-date">April 10, 2021</span>
+              <span class="event-status">Completed</span>
+            </div>
+            <h3>የኢትዮጵያ አርቲፊሻል ኢንተለጀንስ ማዕከል የመጀመሪያውን የአርቲፊሻል ኢንተለጀንስ አዉደ ጥናትና አዉደ ርዕይ።</h3>
+            <p class="event-subtitle">Ethiopian Artificial Intelligence Center's First Annual AI Workshop &amp; Exhibition</p>
+            <p>Coordinated the inaugural workshop and exhibition on Artificial Intelligence in Ethiopia, facilitating knowledge sharing and technological showcasing with key government stakeholders.</p>
+            <div class="event-location">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Eliana Hotel, Addis Ababa</span>
+            </div>
           </div>
         </div>
-        <div class="client-card">
-          <div class="client-placeholder">
-            <span class="client-name">AI Center</span>
-            <span class="client-sub">Artificial Intelligence</span>
+
+        <div class="event-card animate-in delay-2">
+          <div class="event-card-body">
+            <div class="event-card-meta">
+              <span class="event-date">May 11, 2021</span>
+              <span class="event-status">Completed</span>
+            </div>
+            <h3>The Grand Ethiopian Street Iftar</h3>
+            <p class="event-subtitle">Grand Community Gathering &amp; Public Celebration</p>
+            <p>Planned and executed one of the largest public community gatherings in Meskel Square, managing complex logistics, safety arrangements, and coordination for thousands of attendees.</p>
+            <div class="event-location">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Meskel Square, Addis Ababa</span>
+            </div>
           </div>
         </div>
-        <div class="client-card">
-          <div class="client-placeholder">
-            <span class="client-name">Ministry of Mines</span>
-            <span class="client-sub">Federal Government</span>
+
+        <div class="event-card animate-in delay-3">
+          <div class="event-card-body">
+            <div class="event-card-meta">
+              <span class="event-date">May 21, 2022</span>
+              <span class="event-status">Completed</span>
+            </div>
+            <h3>The First Annual Banking Industry Forum</h3>
+            <p class="event-subtitle">Financial Sector Summit &amp; High-Level Deliberation</p>
+            <p>Organized a prestigious assembly for the banking and financial services sector at the UN-ECA, structuring panels, keynote stages, and media coverage seamlessly.</p>
+            <div class="event-location">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>ECA (Economic Commission for Africa), Addis Ababa</span>
+            </div>
           </div>
         </div>
-        <div class="client-card">
-          <div class="client-placeholder">
-            <span class="client-name">Zetseat Church</span>
-            <span class="client-sub">Faith Celebration</span>
-          </div>
-        </div>
-        <div class="client-card">
-          <div class="client-placeholder">
-            <span class="client-name">Kehali</span>
-            <span class="client-sub">Community Organisation</span>
-          </div>
-        </div>
-        <div class="client-card">
-          <div class="client-placeholder">
-            <span class="client-name">Akobo Minerals</span>
-            <span class="client-sub">Resource Explorations</span>
-          </div>
-        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-xl);">
+        <a href="/events" class="btn btn-primary">View all events &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Gallery Section -->
-  <section class="gallery-section section-padding">
+  <!-- Client Logos Strip -->
+  <section class="section" style="background: #ffffff;">
     <div class="container">
-      <div class="section-header">
-        <div class="badge badge-primary">Portfolio</div>
-        <h2>Visual Memories</h2>
-        <p class="section-desc">A snapshot of the premium events we have conceptualized and coordinate.</p>
+      <div class="section-header centered">
+        <p class="eyebrow">Trusted by</p>
+        <h2>Our clients</h2>
       </div>
-
-      <!-- Fluid Horizontal Scroll Carousel -->
-      <div class="gallery-carousel-wrapper">
-        <div class="gallery-carousel">
-          <div class="gallery-item card-exhibition">
-            <div class="gallery-overlay">
-              <h4>AI Center Expo</h4>
-              <p>Corporate Exhibitions</p>
-            </div>
-          </div>
-          <div class="gallery-item card-iftar">
-            <div class="gallery-overlay">
-              <h4>Street Iftar</h4>
-              <p>Community celebrations</p>
-            </div>
-          </div>
-          <div class="gallery-item card-banking">
-            <div class="gallery-overlay">
-              <h4>Banking Forum</h4>
-              <p>Conferences & Summits</p>
-            </div>
-          </div>
-          <div class="gallery-item card-launch">
-            <div class="gallery-overlay">
-              <h4>Brand Launch</h4>
-              <p>Product Introductions</p>
-            </div>
-          </div>
-        </div>
+      <div class="clients-strip">
+        <img src="/images/events/addis_mayor.png" alt="Addis Ababa City Administration" />
+        <img src="/images/events/AICLOGO-e1652457270656.png" alt="AI Center" />
+        <img src="/images/events/download-2.png" alt="Ministry of Mines" />
+        <img src="/images/events/Polished-Event-Zetseat-church-1-1.png" alt="Zetseat Church" />
+        <img src="/images/events/kehali.png" alt="Kehali" />
+        <img src="/images/events/akobo-logo-1.png" alt="Akobo Minerals" />
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="cta-section section-padding">
-    <div class="container cta-container glass-card">
-      <div class="cta-content">
-        <h2>Let's plan your next masterpiece event</h2>
-        <p>Whether it is a government summit, a commercial trade fair, or a strategic launch campaign, we execute it with absolute polish.</p>
-      </div>
-      <div class="cta-actions">
-        <a href="/contact" class="glow-btn">Get a Free Consultation</a>
-      </div>
+  <!-- Gallery Showcase -->
+  <section>
+    <div class="gallery-grid">
+      <img src="/images/events/8F6A1450-300x200.jpg" alt="Event photography" />
+      <img src="/images/events/photo_2022-03-11_16-36-30-300x200.jpg" alt="Event setup" />
+      <img src="/images/events/photo_2022-05-14_04-48-32-300x200.jpg" alt="Conference" />
+      <img src="/images/events/photo_2022-05-14_04-47-55-300x200.jpg" alt="Audience" />
     </div>
   </section>
 
-  <style>
-    /* Hero section */
-    .hero-section {
-      position: relative;
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      padding: 100px 0;
-      background: var(--gradient-dark);
-      overflow: hidden;
-    }
-    
-    .hero-glow {
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      filter: blur(100px);
-      z-index: 1;
-    }
-    
-    .hero-glow-1 {
-      background: var(--primary-glow);
-      top: -100px;
-      right: 10%;
-    }
-    
-    .hero-glow-2 {
-      background: var(--secondary-glow);
-      bottom: -150px;
-      left: 10%;
-    }
-    
-    .hero-container {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      max-width: 850px;
-      margin: 0 auto;
-    }
-    
-    .hero-title {
-      font-size: 64px;
-      line-height: 1.15;
-      margin-bottom: 24px;
-    }
-    
-    .hero-description {
-      font-size: 19px;
-      color: var(--text-muted);
-      margin-bottom: 40px;
-      max-width: 650px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    
-    .hero-actions {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-    }
-    
-    /* About Teaser section */
-    .teaser-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    
-    .teaser-text-side h2 {
-      font-size: 38px;
-      margin-bottom: 20px;
-    }
-    
-    .teaser-lead {
-      font-size: 18px;
-      color: white;
-      margin-bottom: 16px;
-      font-weight: 500;
-    }
-    
-    .teaser-text-side p {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-    
-    .teaser-card-side {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    
-    .stat-card {
-      text-align: center;
-      padding: 40px;
-    }
-    
-    .stat-num {
-      font-size: 52px;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    
-    .stat-label {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Section Header */
-    .section-header {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 60px;
-    }
-    
-    .section-header h2 {
-      font-size: 38px;
-      margin-bottom: 16px;
-    }
-    
-    .section-desc {
-      font-size: 16px;
-      color: var(--text-muted);
-    }
-    
-    /* Services Teaser */
-    .services-teaser-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-    }
-    
-    .service-teaser-card {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      height: 100%;
-    }
-    
-    .service-icon-wrapper {
-      width: 50px;
-      height: 50px;
-      border-radius: var(--radius-sm);
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-    }
-    
-    .service-teaser-card h3 {
-      font-size: 20px;
-      color: white;
-    }
-    
-    .service-teaser-card p {
-      color: var(--text-muted);
-      font-size: 15px;
-      flex-grow: 1;
-    }
-    
-    .service-link {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-    
-    .service-link:hover {
-      color: white;
-    }
-    
-    .view-all-services {
-      text-align: center;
-      margin-top: 48px;
-    }
-    
-    /* Clients grid */
-    .clients-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    
-    .client-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
-      padding: 30px 20px;
-      text-align: center;
-      transition: all var(--transition-normal);
-    }
-    
-    .client-card:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    
-    .client-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    
-    .client-name {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 18px;
-      color: white;
-    }
-    
-    .client-sub {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-    
-    /* Gallery Section */
-    .gallery-carousel-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      padding: 10px 0 30px;
-      scrollbar-width: thin;
-    }
-    
-    .gallery-carousel {
-      display: flex;
-      gap: 24px;
-      width: max-content;
-    }
-    
-    .gallery-item {
-      position: relative;
-      width: 320px;
-      height: 220px;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      cursor: pointer;
-      background-size: cover;
-      background-position: center;
-    }
-    
-    /* Using CSS gradients for mock visual styles in place of assets */
-    .card-exhibition {
-      background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.4) 0%, rgba(7, 9, 19, 0.9) 100%);
-    }
-    
-    .card-iftar {
-      background-image: linear-gradient(135deg, rgba(245, 158, 11, 0.4) 0%, rgba(7, 9, 19, 0.9) 100%);
-    }
-    
-    .card-banking {
-      background-image: linear-gradient(135deg, rgba(168, 85, 247, 0.4) 0%, rgba(7, 9, 19, 0.9) 100%);
-    }
-    
-    .card-launch {
-      background-image: linear-gradient(135deg, rgba(236, 72, 153, 0.4) 0%, rgba(7, 9, 19, 0.9) 100%);
-    }
-    
-    .gallery-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 24px;
-      background: linear-gradient(to top, rgba(7, 9, 19, 0.95) 0%, rgba(7, 9, 19, 0) 100%);
-      transition: all var(--transition-normal);
-    }
-    
-    .gallery-item:hover .gallery-overlay {
-      padding-bottom: 30px;
-    }
-    
-    .gallery-overlay h4 {
-      font-size: 18px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    
-    .gallery-overlay p {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    
-    /* CTA section */
-    .cta-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 40px;
-      padding: 60px;
-      border-color: rgba(99, 102, 241, 0.15);
-      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 60%), var(--glass-bg);
-    }
-    
-    .cta-content h2 {
-      font-size: 36px;
-      margin-bottom: 12px;
-    }
-    
-    .cta-content p {
-      color: var(--text-muted);
-      font-size: 16px;
-      max-width: 600px;
-    }
-    
-    .cta-actions {
-      flex-shrink: 0;
-    }
-
-    /* Media queries */
-    @media (max-width: 992px) {
-      .hero-title {
-        font-size: 48px;
-      }
-      
-      .teaser-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-      
-      .services-teaser-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .clients-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      
-      .cta-container {
-        flex-direction: column;
-        text-align: center;
-        padding: 40px;
-      }
-    }
-    
-    @media (max-width: 576px) {
-      .hero-title {
-        font-size: 36px;
-      }
-      
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      
-      .clients-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <!-- CTA Band -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Ready to create something remarkable?</h2>
+      <p>Let's discuss your next event. From initial concept to final execution, we're here to make it happen.</p>
+      <a href="/contact" class="btn btn-sky">Get in touch</a>
+    </div>
+  </section>
 </Layout>

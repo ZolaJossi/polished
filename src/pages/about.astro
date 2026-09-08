@@ -2,360 +2,119 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="About Us" description="POLISHED EVENTS is a full-service event planning company that provides complete planning, organizing, consulting, and supervision for both corporate and social events.">
-  <!-- Banner Header -->
+<Layout 
+  title="About" 
+  description="Learn about Polished Events — part of the HATFAM Business Group in Addis Ababa, Ethiopia."
+>
+  <!-- Page Banner -->
   <section class="page-banner">
-    <div class="container banner-container">
-      <div class="badge badge-primary">About Our Firm</div>
-      <h1 class="banner-title">Know About Polished Event</h1>
-      <p class="banner-subtitle">Strategic planning. Creative executions. Immaculate results.</p>
+    <div class="container">
+      <p class="eyebrow">About us</p>
+      <h1>Who we are</h1>
+      <p>The creative and commercial arm of the HATFAM Group — events, printing, promotion, and advertising.</p>
     </div>
   </section>
 
-  <!-- About Intro Section -->
-  <section class="about-intro section-padding">
-    <div class="container intro-grid">
-      <div class="intro-text">
-        <h2 class="text-gradient">Crafting Experiences, Inspiring Connections</h2>
-        <p class="intro-highlight">
-          POLISHED EVENTS is a full-service event planning company that provides complete planning, organizing, consulting, and supervision for both corporate and social events.
+  <!-- Story Section -->
+  <section class="section" style="background: #ffffff;">
+    <div class="container" style="max-width: 840px;">
+      <div class="section-header">
+        <p class="eyebrow">Our story</p>
+        <h2>Built on trusted execution</h2>
+      </div>
+      <div style="font-size: 1.05rem; line-height: 1.85; color: var(--text-primary); display: flex; flex-direction: column; gap: 1.25rem;">
+        <p>
+          Polished Events is part of the HATFAM Business Group — a multi-national holding structure anchored in Addis Ababa with reach into Dubai and Kampala.
         </p>
         <p>
-          We are committed to delivering the best services and creative solutions throughout Ethiopia. Our group immerses themselves in our client's vision, appreciating their goals as our own and working as a seamless extension of their company. With such intimate knowledge of our client's objectives, we customize our services and design strategies that we execute with precision and flexibility.
+          As the Group's creative and commercial arm, we bring the same standard of reliability and professionalism to every event we produce. From government summits and industry forums to community celebrations and brand activations, we handle every detail with care.
         </p>
-      </div>
-      <div class="intro-stats glass-card">
-        <h3>Our Core Focus</h3>
-        <p>From conceptualization to execution, we deliver quality performance and strategic oversight.</p>
-        <div class="focus-list">
-          <div class="focus-item">
-            <span class="focus-bullet">&bull;</span>
-            <div>
-              <strong>Corporate Conferences</strong>
-              <p>Government workshops, banking forums, and executive summits.</p>
-            </div>
-          </div>
-          <div class="focus-item">
-            <span class="focus-bullet">&bull;</span>
-            <div>
-              <strong>Exhibitions & Expos</strong>
-              <p>Large scale industry displays and trade fairs.</p>
-            </div>
-          </div>
-          <div class="focus-item">
-            <span class="focus-bullet">&bull;</span>
-            <div>
-              <strong>Social Ceremonials</strong>
-              <p>Launches, inaugurals, and faith celebrations.</p>
-            </div>
-          </div>
-        </div>
+        <p>
+          Our team combines strategic thinking with hands-on execution — ensuring that every project is delivered on time, on budget, and to the standard our clients expect.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Vision, Mission & Values -->
-  <section class="vision-mission section-padding">
-    <div class="container grid-columns">
-      <div class="glass-card vm-card">
-        <div class="vm-icon-wrapper">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-        </div>
-        <h2>Our Vision</h2>
-        <p>
-          To become a leading brand in the event management sector and be synonymous with quality performance – in event consulting, creating, planning, budgeting, and managing. We create and deliver experiences that engage, entertain, educate, and delight like nothing else.
-        </p>
+  <!-- Principles Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="eyebrow">Our principles</p>
+        <h2>What guides us</h2>
       </div>
 
-      <div class="glass-card vm-card">
-        <div class="vm-icon-wrapper">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+      <div class="values-grid">
+        <div class="value-card animate-in delay-1">
+          <h4 style="color: var(--deep-atlantic); font-size: 1.25rem;">Trusted execution</h4>
+          <p>
+            When we commit to a project, it gets done. Our reputation is built on delivering what we promise, every time.
+          </p>
         </div>
-        <h2>Our Mission</h2>
-        <p>
-          To help our clients reach their business goals through our services in communication, marketing, branding, and events to inspire their employees, channel partners, and customers.
-        </p>
-      </div>
 
-      <div class="glass-card vm-card">
-        <div class="vm-icon-wrapper">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <div class="value-card animate-in delay-2">
+          <h4 style="color: var(--deep-atlantic); font-size: 1.25rem;">Attention to detail</h4>
+          <p>
+            The difference between good and exceptional lies in the details. We sweat the small things so you don't have to.
+          </p>
         </div>
-        <h2>Core Values</h2>
-        <p>
-          We provide value for money and deliver highly creative, custom work. We pride ourselves on delivering a first-class service to every one of our clients, large and small. We are strategic, creative, and effective because we are POLISHED.
-        </p>
+
+        <div class="value-card animate-in delay-3">
+          <h4 style="color: var(--deep-atlantic); font-size: 1.25rem;">Creative clarity</h4>
+          <p>
+            We believe the best events are both beautiful and purposeful. Every design choice serves a clear objective.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ Section -->
-  <section class="faq-section section-padding">
-    <div class="container">
-      <div class="section-header">
-        <div class="badge badge-gold">FAQ</div>
-        <h2>Frequently Asked Questions</h2>
-        <p class="section-desc">Have a request? Here are answers to our most frequent questions.</p>
+  <section class="section" style="background: #ffffff;">
+    <div class="container" style="max-width: 800px;">
+      <div class="section-header centered">
+        <p class="eyebrow">FAQ</p>
+        <h2>Common questions</h2>
       </div>
 
-      <div class="faq-list">
-        <details class="faq-item glass-card">
-          <summary class="faq-question">
-            <span>What are your areas of expertise?</span>
-            <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              We specialize in governmental and corporate events, business events, ceremonial events, openings, congresses, gala nights, conceptual promotions, public events, corporate meetings, product launches, roadshows, experiential events, team building, and CSR projects.
-            </p>
+      <div style="display: flex; flex-direction: column;">
+        <details>
+          <summary>What types of events do you handle?</summary>
+          <div>
+            We specialize in conferences, government summits, commercial exhibitions, trade fairs, brand launches, public community gatherings, and corporate celebrations. Our capabilities span comprehensive planning, logistics, venue styling, technology, and stage production.
           </div>
         </details>
 
-        <details class="faq-item glass-card">
-          <summary class="faq-question">
-            <span>What are the responsibilities of an event planner?</span>
-            <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              An event planner coordinates all of the moving parts involved in ensuring events go smoothly, including choosing venues, arranging audio-visual production, catering services, and hiring personnel. They plan and coordinate all details before the event and manage day-of logistics.
-            </p>
+        <details>
+          <summary>How early should we engage Polished Events for our project?</summary>
+          <div>
+            For major summits and trade exhibitions, we recommend reaching out 2 to 6 months in advance. For corporate brand launches or intimate executive forums, 4 to 8 weeks is typically sufficient. However, we also accommodate rapid-turnaround requests when timelines demand it.
           </div>
         </details>
 
-        <details class="faq-item glass-card">
-          <summary class="faq-question">
-            <span>What are your fees?</span>
-            <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              We discuss all event requirements before giving a quotation. Fees depend on the scale, complexity, and level of involvement required. We work to your budget and plan accordingly. You will never be charged more than agreed upon, with no hidden extras or surprises.
-            </p>
+        <details>
+          <summary>Do you provide in-house printing and production services?</summary>
+          <div>
+            Yes, we provide full end-to-end printing and fabrication in-house, including large-format backdrop banners, exhibition booths, stage signage, invitations, brochures, and promotional merchandise with strict color and material quality control.
           </div>
         </details>
 
-        <details class="faq-item glass-card">
-          <summary class="faq-question">
-            <span>How early do we need to start planning an event?</span>
-            <svg class="faq-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              We advise handing over reins as early as possible. Certain venues and reputable suppliers need to be booked well in advance. Handing over details early gives us adequate time to negotiate, plan, factor in backup scenarios, and ensure everything is immaculate.
-            </p>
+        <details>
+          <summary>Can you manage events outside Addis Ababa or internationally?</summary>
+          <div>
+            Yes. While based in Addis Ababa, our parent group HATFAM operates across Dubai and Kampala, allowing us to manage and coordinate regional events throughout East Africa and beyond.
           </div>
         </details>
       </div>
     </div>
   </section>
 
-  <style>
-    /* Page Banner */
-    .page-banner {
-      background: linear-gradient(180deg, #0f1326 0%, #070913 100%);
-      padding: 80px 0;
-      border-bottom: 1px solid var(--glass-border);
-      text-align: center;
-    }
-    
-    .banner-title {
-      font-size: 48px;
-      margin-bottom: 12px;
-      color: white;
-    }
-    
-    .banner-subtitle {
-      font-size: 16px;
-      color: var(--text-muted);
-    }
-    
-    /* Intro section */
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    
-    .intro-text h2 {
-      font-size: 32px;
-      margin-bottom: 20px;
-      line-height: 1.2;
-    }
-    
-    .intro-highlight {
-      font-size: 18px;
-      color: white;
-      font-weight: 500;
-      margin-bottom: 16px;
-    }
-    
-    .intro-text p {
-      color: var(--text-muted);
-      font-size: 16px;
-      margin-bottom: 16px;
-    }
-    
-    .intro-stats h3 {
-      font-size: 22px;
-      margin-bottom: 12px;
-      color: white;
-    }
-    
-    .intro-stats p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-    
-    .focus-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    
-    .focus-item {
-      display: flex;
-      gap: 16px;
-    }
-    
-    .focus-bullet {
-      color: var(--primary);
-      font-size: 24px;
-      line-height: 1;
-    }
-    
-    .focus-item strong {
-      color: white;
-      font-size: 16px;
-      display: block;
-      margin-bottom: 4px;
-    }
-    
-    .focus-item p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin: 0;
-    }
-    
-    /* Vision Mission Values */
-    .grid-columns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-    }
-    
-    .vm-card {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      align-items: center;
-      text-align: center;
-    }
-    
-    .vm-icon-wrapper {
-      width: 60px;
-      height: 60px;
-      border-radius: var(--radius-sm);
-      background: rgba(168, 85, 247, 0.1);
-      border: 1px solid rgba(168, 85, 247, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--secondary);
-    }
-    
-    .vm-card h2 {
-      font-size: 24px;
-      color: white;
-    }
-    
-    .vm-card p {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-    
-    /* FAQ Section */
-    .faq-list {
-      max-width: 800px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    
-    .faq-item {
-      padding: 0;
-      overflow: hidden;
-    }
-    
-    .faq-question {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 32px;
-      cursor: pointer;
-      list-style: none;
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 18px;
-      color: white;
-    }
-    
-    .faq-question::-webkit-details-marker {
-      display: none;
-    }
-    
-    .faq-arrow {
-      transition: transform var(--transition-fast);
-      color: var(--text-muted);
-    }
-    
-    .faq-item[open] .faq-arrow {
-      transform: rotate(180deg);
-      color: var(--primary);
-    }
-    
-    .faq-answer {
-      padding: 0 32px 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.03);
-    }
-    
-    .faq-answer p {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-    
-    /* Section Header */
-    .section-header {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 60px;
-    }
-    
-    .section-header h2 {
-      font-size: 38px;
-      margin-bottom: 16px;
-    }
-    
-    .section-desc {
-      font-size: 16px;
-      color: var(--text-muted);
-    }
-
-    /* Media queries */
-    @media (max-width: 992px) {
-      .intro-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-      
-      .grid-columns {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <!-- CTA Band -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>Ready to work with us?</h2>
+      <p>Let's discuss how Polished Events can bring your upcoming vision to life.</p>
+      <a href="/contact" class="btn btn-sky">Get in touch</a>
+    </div>
+  </section>
 </Layout>
