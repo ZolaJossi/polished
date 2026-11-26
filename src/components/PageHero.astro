@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string;
+  lead: string;
+  breadcrumb: string;
+}
+
+const { title, lead, breadcrumb } = Astro.props;
+---
+
+<section class="page-masthead">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current">{breadcrumb}</span>
+    </nav>
+
+    <div class="masthead-grid">
+      <h1 class="masthead-title">{title}</h1>
+      <p class="masthead-lead">{lead}</p>
+    </div>
+
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-masthead {
+    background-color: var(--canvas);
+    padding: 56px 0 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--navy);
+  }
+
+  .breadcrumb-current {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .masthead-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .masthead-title {
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1.06;
+    color: var(--navy);
+  }
+
+  .masthead-lead {
+    font-size: 1.06rem;
+    color: var(--slate);
+    line-height: 1.68;
+    padding-bottom: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .page-masthead {
+      padding: 40px 0 36px;
+    }
+    .masthead-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>

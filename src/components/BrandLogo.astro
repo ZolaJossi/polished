@@ -1,0 +1,101 @@
+---
+interface Props {
+  variant?: 'primary' | 'reversed' | 'icon';
+  height?: number;
+  showTagline?: boolean;
+}
+
+const { variant = 'primary', height = 34, showTagline = false } = Astro.props;
+---
+
+<div class={`brand-logo-lockup ${variant}`}>
+  {variant === 'icon' ? (
+    <svg viewBox="0 0 60 60" height={height} width={height} fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Polished Events">
+      <path d="M18 7H38C46.5 7 53.5 14 53.5 22.5C53.5 31 46.5 38 38 38H28V53H18V7Z" fill="var(--navy)" />
+      <path d="M26 15C33 11 42 14 46 20C41 23 34 22 28 26.5C29.5 22.5 28.5 18 26 15Z" fill="var(--accent)" />
+    </svg>
+  ) : (
+    <div class="logo-composite">
+      <svg class="logo-mark" viewBox="0 0 60 60" height={height} width={height} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M18 7H38C46.5 7 53.5 14 53.5 22.5C53.5 31 46.5 38 38 38H28V53H18V7Z"
+          fill={variant === 'reversed' ? '#FFFFFF' : 'var(--navy)'}
+        />
+        <path
+          d="M26 15C33 11 42 14 46 20C41 23 34 22 28 26.5C29.5 22.5 28.5 18 26 15Z"
+          fill={variant === 'reversed' ? 'var(--accent-light)' : 'var(--accent)'}
+        />
+      </svg>
+
+      <div class="text-group">
+        <span class={`logo-wordmark ${variant === 'reversed' ? 'light' : ''}`}>Polished Events</span>
+        {showTagline && (
+          <span class={`logo-pillars ${variant === 'reversed' ? 'light' : ''}`}>
+            Events, Printing, Promotion, and Advertising
+          </span>
+        )}
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .brand-logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .logo-composite {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    flex-shrink: 0;
+  }
+
+  .text-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .logo-wordmark {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--navy);
+    letter-spacing: -0.025em;
+    font-variation-settings: 'opsz' 36, 'SOFT' 0, 'WONK' 0;
+    white-space: nowrap;
+  }
+
+  .logo-wordmark.light {
+    color: #ffffff;
+  }
+
+  .logo-pillars {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .logo-pillars.light {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  @media (max-width: 480px) {
+    .logo-wordmark {
+      font-size: 1.18rem;
+    }
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+    }
+  }
+</style>

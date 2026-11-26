@@ -1,0 +1,90 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title = "Planning an upcoming forum, summit, or institutional gathering?",
+  description = "Speak with our Addis Ababa advisory team to align on scope, schedule, and turnkey delivery.",
+  ctaLabel = "Book a consultation",
+  ctaHref = "/contact"
+} = Astro.props;
+---
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-copy">
+        <h2>{title}</h2>
+        <p>{description}</p>
+      </div>
+
+      <div class="cta-actions">
+        <a href={ctaHref} class="btn btn-primary">{ctaLabel}</a>
+        <a href="tel:+251911331356" class="btn btn-outline">Call +251 91 133 1356</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    background-color: var(--surface);
+    border-top: 1px solid var(--rule);
+    padding: 72px 0;
+  }
+
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cta-copy {
+    max-width: 620px;
+  }
+
+  .cta-copy h2 {
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    line-height: 1.18;
+  }
+
+  .cta-copy p {
+    font-size: 1rem;
+    color: var(--slate);
+    margin-top: 10px;
+  }
+
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .cta-section {
+      padding: 56px 0;
+    }
+    .cta-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cta-actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cta-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,223 +1,342 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 
-<Layout title="Contact" description="Get in touch with Polished Events. Visit us at Kirkos, Addis Ababa, call +251 91 133 1356, or email info@polished-events.com.">
-  <!-- Banner Header -->
-  <section class="page-banner">
-    <div class="container banner-container">
-      <div class="badge badge-primary">Get In Touch</div>
-      <h1 class="banner-title">Contact Our Event Desk</h1>
-      <p class="banner-subtitle">Let's discuss and budget your upcoming event program</p>
-    </div>
-  </section>
+<Layout
+  title="Contact | Polished Events"
+  description="Contact Polished Events in Kirkos, Addis Ababa, Ethiopia. Call +251 91 133 1356 or email info@polished-events.com to plan your event."
+>
+  <PageHero
+    breadcrumb="Contact"
+    title="Start a conversation"
+    lead="Reach our Addis Ababa headquarters to discuss your upcoming event, institutional forum, commercial printing, or communication campaign."
+  />
 
-  <!-- Contact Body Grid -->
-  <section class="contact-section section-padding">
-    <div class="container contact-grid">
-      <!-- Left side: info details -->
-      <div class="contact-info-panel">
-        <h2 class="text-gradient">Connect With Us</h2>
-        <p class="panel-desc">We customize our services and design strategies that we execute with precision and flexibility. Reach out to coordinate with our planners.</p>
-        
-        <div class="info-cards-list">
-          <div class="glass-card info-item-card">
-            <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            </div>
-            <div class="info-content">
-              <h3>Office Address</h3>
-              <p>Kirkos, Addis Ababa, Ethiopia</p>
-            </div>
-          </div>
+  <section class="band">
+    <div class="container contact-layout">
+      <!-- Addis Ababa HQ Information -->
+      <aside class="hq-panel">
+        <span class="section-kicker light">HATFAM Business Group</span>
+        <h2>Addis Ababa headquarters</h2>
+        <p class="hq-intro">
+          We take our client's vision as our own and see it through from plan to perfection. With us behind you, you will delight in your event as an esteemed guest.
+        </p>
 
-          <div class="glass-card info-item-card">
-            <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </div>
-            <div class="info-content">
-              <h3>Telephone Contacts</h3>
-              <p><a href="tel:+251911331356">+251 91 133 1356</a></p>
-            </div>
+        <dl class="hq-details">
+          <div class="hq-row">
+            <dt>Office address</dt>
+            <dd>Welegfer Gubae Egnabher Bldg., 3rd Floor, Office No. 301 & 302, Kirkos, Addis Ababa, Ethiopia</dd>
           </div>
+          <div class="hq-row">
+            <dt>Telephone</dt>
+            <dd><a href="tel:+251911331356">+251 91 133 1356</a></dd>
+          </div>
+          <div class="hq-row">
+            <dt>Email</dt>
+            <dd><a href="mailto:info@polished-events.com">info@polished-events.com</a></dd>
+          </div>
+        </dl>
+      </aside>
 
-          <div class="glass-card info-item-card">
-            <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            </div>
-            <div class="info-content">
-              <h3>Email Messaging</h3>
-              <p><a href="mailto:info@polished-events.com">info@polished-events.com</a></p>
-            </div>
-          </div>
+      <!-- Proposal Inquiry Form -->
+      <div class="form-panel">
+        <h2>Request a proposal</h2>
+        <p class="form-lead">
+          Share your event parameters below and our advisory team will respond with a consultation schedule and proposal outline.
+        </p>
+
+        <div id="prefill-notice" class="prefill-notice" hidden>
+          Your event scope selections have been added below. Adjust any details before sending.
         </div>
-      </div>
 
-      <!-- Right side: contact form -->
-      <div class="glass-card contact-form-card">
-        <h2>Send Us a Message</h2>
-        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out! Our event coordination desk will reply shortly.');">
+        <form id="contact-form" class="proposal-form">
           <div class="form-row">
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" placeholder="John Doe" required />
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Abebe Kebede" required />
             </div>
-            <div class="form-group">
-              <label for="email">Your Email</label>
-              <input type="email" id="email" placeholder="john@example.com" required />
+
+            <div class="field">
+              <label for="organization">Organization or institution</label>
+              <input id="organization" name="organization" type="text" autocomplete="organization" placeholder="Company, Ministry, or NGO" required />
             </div>
           </div>
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" placeholder="Corporate Summit Coordination" required />
+
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+251 91 000 0000" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@organization.com" required />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="message">Your Message</label>
-            <textarea id="message" rows="5" placeholder="Outline your event size, tentative dates, and requirements..." required></textarea>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="discipline">Primary discipline</label>
+              <select id="discipline" name="discipline">
+                <option value="Strategic Advisory & Logistics">Strategic advisory and logistics</option>
+                <option value="Complete Event Execution">Complete event management and execution</option>
+                <option value="Marketing & Communication PR">Marketing and communication PR</option>
+                <option value="Spatial Design & Staging">Spatial design and staging</option>
+                <option value="High-Precision Commercial Printing">Commercial printing</option>
+                <option value="Full End-to-End Package">Full turnkey package</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="event-date">Target event date</label>
+              <input id="event-date" name="eventDate" type="date" />
+            </div>
           </div>
-          <button type="submit" class="glow-btn submit-btn">Submit Inquiry</button>
+
+          <div class="field">
+            <label for="requirements">Event vision and requirements</label>
+            <textarea
+              id="requirements"
+              name="requirements"
+              rows="5"
+              placeholder="Outline your event goals, expected guest count, venue preferences, or staging requirements..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">
+            Send proposal inquiry
+          </button>
+
+          <div id="form-success-alert" class="success-alert" role="status" aria-live="polite" hidden>
+            <strong>Inquiry recorded</strong>
+            <p>Your event brief has been received for our Addis Ababa office. A senior coordinator will follow up shortly.</p>
+          </div>
         </form>
       </div>
     </div>
   </section>
-
-  <style>
-    /* Page Banner */
-    .page-banner {
-      background: linear-gradient(180deg, #0f1326 0%, #070913 100%);
-      padding: 80px 0;
-      border-bottom: 1px solid var(--glass-border);
-      text-align: center;
-    }
-    
-    .banner-title {
-      font-size: 48px;
-      margin-bottom: 12px;
-      color: white;
-    }
-    
-    .banner-subtitle {
-      font-size: 16px;
-      color: var(--text-muted);
-    }
-
-    /* Contact Grid */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 60px;
-      align-items: start;
-    }
-    
-    .contact-info-panel h2 {
-      font-size: 32px;
-      color: white;
-      margin-bottom: 16px;
-    }
-    
-    .panel-desc {
-      color: var(--text-muted);
-      font-size: 16px;
-      margin-bottom: 32px;
-      line-height: 1.6;
-    }
-    
-    .info-cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    
-    .info-item-card {
-      display: grid;
-      grid-template-columns: 50px 1fr;
-      gap: 20px;
-      align-items: center;
-      padding: 24px;
-    }
-    
-    .info-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: var(--radius-sm);
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.2);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .info-content h3 {
-      font-size: 16px;
-      color: white;
-      margin-bottom: 4px;
-    }
-    
-    .info-content p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin: 0;
-    }
-    
-    .info-content a:hover {
-      color: white;
-      text-decoration: underline;
-    }
-
-    /* Contact Form */
-    .contact-form-card h2 {
-      font-size: 26px;
-      color: white;
-      margin-bottom: 24px;
-    }
-    
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    
-    .form-group label {
-      font-family: var(--font-heading);
-      font-size: 14px;
-      font-weight: 600;
-      color: white;
-    }
-    
-    .submit-btn {
-      width: fit-content;
-      margin-top: 10px;
-    }
-
-    /* Responsive */
-    @media (max-width: 992px) {
-      .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-    }
-    
-    @media (max-width: 576px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-      
-      .submit-btn {
-        width: 100%;
-      }
-    }
-  </style>
 </Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const alertBox = document.getElementById('form-success-alert');
+  const prefillNotice = document.getElementById('prefill-notice');
+  const disciplineSelect = document.getElementById('discipline') as HTMLSelectElement | null;
+  const requirementsField = document.getElementById('requirements') as HTMLTextAreaElement | null;
+
+  const params = new URLSearchParams(window.location.search);
+  const discipline = params.get('discipline');
+  const scale = params.get('scale');
+  const modules = params.get('modules');
+
+  if (discipline || scale || modules) {
+    if (discipline && disciplineSelect) {
+      const match = Array.from(disciplineSelect.options).find(
+        (opt) => opt.value.toLowerCase() === discipline.toLowerCase()
+      );
+      if (match) disciplineSelect.value = match.value;
+    }
+
+    if ((scale || modules) && requirementsField) {
+      const lines: string[] = [];
+      if (discipline) lines.push(`Selected discipline: ${discipline}`);
+      if (scale) lines.push(`Expected guest capacity: ${scale}`);
+      if (modules) lines.push(`Supporting modules: ${modules}`);
+      lines.push('\nAdditional event notes:');
+      requirementsField.value = lines.join('\n');
+    }
+
+    if (prefillNotice) prefillNotice.hidden = false;
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (alertBox) {
+      alertBox.hidden = false;
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    if (prefillNotice) prefillNotice.hidden = true;
+    form.reset();
+  });
+</script>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .hq-panel {
+    background-color: var(--navy);
+    color: #ffffff;
+    padding: 44px 36px;
+    border-radius: var(--radius-frame);
+  }
+
+  .hq-panel h2 {
+    color: #ffffff;
+    font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+    margin-bottom: 12px;
+  }
+
+  .hq-intro {
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.68;
+    margin-bottom: 32px;
+  }
+
+  .hq-details {
+    border-top: 1px solid var(--rule-dark);
+  }
+
+  .hq-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .hq-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .hq-row dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    margin-bottom: 4px;
+  }
+
+  .hq-row dd {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.55;
+  }
+
+  .hq-row a:hover {
+    color: var(--accent-light);
+  }
+
+  /* Form Panel */
+  .form-panel {
+    padding-top: 4px;
+  }
+
+  .form-panel h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+    margin-bottom: 8px;
+  }
+
+  .form-lead {
+    font-size: 0.98rem;
+    color: var(--slate);
+    margin-bottom: 28px;
+  }
+
+  .prefill-notice {
+    padding: 12px 16px;
+    background-color: var(--surface);
+    border-left: 3px solid var(--accent);
+    font-size: 0.88rem;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .proposal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 12px 14px;
+    min-height: 46px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--rule-strong);
+    background-color: var(--canvas);
+    color: var(--navy);
+    transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+  }
+
+  .field textarea {
+    min-height: 132px;
+    resize: vertical;
+    line-height: 1.58;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(12, 123, 179, 0.12);
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    min-width: 220px;
+  }
+
+  .success-alert {
+    padding: 16px 18px;
+    background-color: #EDF7F1;
+    border-left: 3px solid #16794A;
+    color: #0F4C2E;
+  }
+
+  .success-alert strong {
+    display: block;
+    font-size: 0.94rem;
+    margin-bottom: 4px;
+  }
+
+  .success-alert p {
+    font-size: 0.88rem;
+    color: #1E5B3C;
+  }
+
+  @media (max-width: 960px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hq-panel {
+      padding: 32px 22px;
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .submit-btn {
+      width: 100%;
+    }
+  }
+</style>

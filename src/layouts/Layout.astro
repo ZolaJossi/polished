@@ -1,398 +1,598 @@
 ---
 import '../styles/global.css';
+import BrandLogo from '../components/BrandLogo.astro';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
 }
 
-const { title, description = "POLISHED is a premium Ethiopia-based event, marketing, and communication consulting firm." } = Astro.props;
+const {
+  title = "Polished Events | Event, Marketing, and Communication Consulting",
+  description = "Polished Events is an Ethiopia-based event, marketing, and communication consulting firm delivering strategic advisory and turnkey execution from plan to perfection."
+} = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const currentYear = new Date().getFullYear();
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Portfolio', href: '/events' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1F3A" />
+    <link rel="icon" type="image/png" href="https://polished-events.com/wp-content/uploads/2022/05/cropped-polished-events-logo_Artboard-Icon-1-32x32.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} | Polished Events</title>
     <meta name="description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <title>{title}</title>
   </head>
   <body>
-    <!-- Navbar Header -->
-    <header class="navbar-header">
-      <div class="container nav-container">
-        <a href="/" class="nav-brand">
-          <!-- Premium modern logo styled with CSS -->
-          <div class="logo-wrapper">
-            <span class="logo-text-polished">POLISHED</span>
-            <span class="logo-text-events">EVENTS</span>
-          </div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Clean Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="/" class="header-brand" aria-label="Polished Events Home">
+          <BrandLogo variant="primary" height={34} />
         </a>
-        
-        <nav class="nav-menu" id="navMenu">
-          <a href="/" class="nav-link">Home</a>
-          <a href="/services" class="nav-link">Services</a>
-          <a href="/events" class="nav-link">Events</a>
-          <a href="/about" class="nav-link">About</a>
-          <a href="/contact" class="nav-link">Contact</a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class={`nav-link ${isActive(item.href) ? 'active' : ''}`}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
-        
-        <div class="nav-actions">
-          <a href="/contact" class="glow-btn nav-btn">Let's Plan</a>
-          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+
+        <div class="header-actions">
+          <a href="tel:+251911331356" class="header-phone">+251 91 133 1356</a>
+          <a href="/contact" class="btn btn-primary btn-sm header-cta">Book a consultation</a>
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Content Slot -->
-    <main>
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+      <div class="drawer-header">
+        <BrandLogo variant="primary" height={30} />
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class={`drawer-link ${isActive(item.href) ? 'active' : ''}`}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="drawer-footer">
+        <a href="/contact" class="btn btn-primary drawer-cta">Book a consultation</a>
+        <div class="drawer-contact">
+          <a href="tel:+251911331356">+251 91 133 1356</a>
+          <a href="mailto:info@polished-events.com">info@polished-events.com</a>
+          <span>Kirkos, Addis Ababa, Ethiopia</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Page Content -->
+    <main id="main-content">
       <slot />
     </main>
 
-    <!-- Footer Section -->
+    <!-- Deep Atlantic Footer -->
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand-col">
-          <div class="logo-wrapper footer-logo">
-            <span class="logo-text-polished">POLISHED</span>
-            <span class="logo-text-events">EVENTS</span>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <BrandLogo variant="reversed" height={36} showTagline={true} />
+            <p class="footer-description">
+              An Ethiopia-based event, marketing, and communication consulting firm delivering creative solutions and turnkey execution from plan to perfection.
+            </p>
+            <blockquote class="footer-quote">
+              "We take our client's vision as our own and see it through from plan to perfection. With us behind you, you will delight in your event as an esteemed guest."
+            </blockquote>
           </div>
-          <p class="footer-desc">
-            An Ethiopia-based event, marketing, and communication consulting firm committed to delivering the best services and creative solutions throughout the region.
-          </p>
-          <div class="social-links">
-            <a href="https://www.facebook.com/search/top?q=polished%20events" target="_blank" class="social-icon" aria-label="Facebook">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-            </a>
-            <a href="https://t.me/polishedeventsethiopia" target="_blank" class="social-icon" aria-label="Telegram">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </a>
-            <a href="#" class="social-icon" aria-label="LinkedIn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            </a>
-            <a href="#" class="social-icon" aria-label="WhatsApp">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            </a>
+
+          <div class="footer-col">
+            <h5>Capabilities</h5>
+            <ul>
+              <li><a href="/services#advisory">Strategic advisory and logistics</a></li>
+              <li><a href="/services#management">Complete event execution</a></li>
+              <li><a href="/services#marketing">Marketing and communication PR</a></li>
+              <li><a href="/services#spatial">Spatial design and staging</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Firm</h5>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About us</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/events">Portfolio</a></li>
+              <li><a href="/contact">Contact headquarters</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Addis Ababa headquarters</h5>
+            <address class="footer-address">
+              <p>Welegfer Gubae Egnabher Bldg., 3rd Floor, Office 301–302, Kirkos, Addis Ababa, Ethiopia</p>
+              <p><a href="tel:+251911331356">+251 91 133 1356</a></p>
+              <p><a href="mailto:info@polished-events.com">info@polished-events.com</a></p>
+            </address>
           </div>
         </div>
 
-        <div class="footer-links-col">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/events">Events</a></li>
-            <li><a href="/about">About Us</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
+        <div class="footer-bottom">
+          <p>&copy; {currentYear} Polished Events. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
+            <a href="/contact">Contact</a>
+          </div>
         </div>
-
-        <div class="footer-contact-col">
-          <h3>Get In Touch</h3>
-          <ul class="contact-info-list">
-            <li>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              <span>Kirkos, Addis Ababa, Ethiopia</span>
-            </li>
-            <li>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              <span>info@polished-events.com</span>
-            </li>
-            <li>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              <span>+251 91 133 1356</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} Polished Events. All rights reserved. Designed with precision.</p>
       </div>
     </footer>
 
-    <!-- Header & Footer Styles -->
-    <style>
-      /* Navbar styles */
-      .navbar-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 1000;
-        background: rgba(7, 9, 19, 0.65);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        transition: background var(--transition-normal);
-      }
-      
-      .nav-container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 80px;
-      }
-      
-      .logo-wrapper {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.1;
-      }
-      
-      .logo-text-polished {
-        font-family: var(--font-heading);
-        font-weight: 800;
-        font-size: 24px;
-        letter-spacing: 0.15em;
-        background: var(--gradient-main);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-      
-      .logo-text-events {
-        font-family: var(--font-heading);
-        font-weight: 500;
-        font-size: 11px;
-        letter-spacing: 0.4em;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        margin-left: 2px;
-      }
-      
-      .nav-menu {
-        display: flex;
-        gap: 32px;
-      }
-      
-      .nav-link {
-        font-family: var(--font-heading);
-        font-weight: 500;
-        font-size: 15px;
-        color: var(--text-muted);
-        position: relative;
-        padding: 8px 0;
-      }
-      
-      .nav-link:hover, .nav-link.active {
-        color: white;
-      }
-      
-      .nav-link::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: var(--gradient-main);
-        transition: width var(--transition-fast);
-      }
-      
-      .nav-link:hover::after {
-        width: 100%;
-      }
-      
-      .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-      }
-      
-      .nav-btn {
-        padding: 10px 24px;
-        font-size: 14px;
-      }
-      
-      .mobile-toggle {
-        display: none;
-        background: transparent;
-        border: none;
-        color: white;
-        cursor: pointer;
-      }
-      
-      /* Main contents cushion */
-      main {
-        margin-top: 80px;
-      }
-
-      /* Footer styles */
-      .site-footer {
-        background: #04050b;
-        border-top: 1px solid var(--glass-border);
-        padding-top: 80px;
-      }
-      
-      .footer-grid {
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr;
-        gap: 60px;
-        padding-bottom: 60px;
-      }
-      
-      .footer-brand-col {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-      
-      .footer-logo {
-        width: fit-content;
-      }
-      
-      .footer-desc {
-        color: var(--text-muted);
-        font-size: 15px;
-        line-height: 1.6;
-        max-width: 400px;
-      }
-      
-      .social-links {
-        display: flex;
-        gap: 12px;
-      }
-      
-      .social-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        border-radius: var(--radius-sm);
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--glass-border);
-        color: var(--text-muted);
-      }
-      
-      .social-icon:hover {
-        color: white;
-        background: rgba(99, 102, 241, 0.1);
-        border-color: var(--primary);
-        transform: translateY(-2px);
-      }
-      
-      .footer-links-col h3, .footer-contact-col h3 {
-        font-size: 18px;
-        margin-bottom: 24px;
-        color: white;
-        position: relative;
-        padding-bottom: 8px;
-      }
-      
-      .footer-links-col h3::after, .footer-contact-col h3::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 30px;
-        height: 2px;
-        background: var(--gradient-main);
-      }
-      
-      .footer-links-col ul {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      
-      .footer-links-col ul a {
-        color: var(--text-muted);
-        font-size: 15px;
-      }
-      
-      .footer-links-col ul a:hover {
-        color: white;
-        padding-left: 4px;
-      }
-      
-      .contact-info-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-      
-      .contact-info-list li {
-        display: flex;
-        gap: 12px;
-        color: var(--text-muted);
-        font-size: 14px;
-      }
-      
-      .contact-info-list li svg {
-        flex-shrink: 0;
-        margin-top: 3px;
-        color: var(--primary);
-      }
-      
-      .footer-bottom {
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        padding: 30px 0;
-        text-align: center;
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 14px;
-      }
-
-      /* Mobile styling */
-      @media (max-width: 992px) {
-        .footer-grid {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
-      }
-      
-      @media (max-width: 768px) {
-        .nav-menu {
-          display: none;
-          position: absolute;
-          top: 80px;
-          left: 0;
-          right: 0;
-          background: #070913;
-          border-bottom: 1px solid var(--glass-border);
-          padding: 24px;
-          flex-direction: column;
-          gap: 20px;
-          text-align: center;
-        }
-        
-        .nav-menu.open {
-          display: flex;
-        }
-        
-        .mobile-toggle {
-          display: block;
-        }
-        
-        .nav-btn {
-          display: none;
-        }
-      }
-    </style>
-
-    <!-- Menu toggle script -->
     <script>
-      const toggle = document.getElementById('mobileToggle');
-      const menu = document.getElementById('navMenu');
-      if (toggle && menu) {
-        toggle.addEventListener('click', () => {
-          menu.classList.toggle('open');
-        });
-      }
-      
-      // Set active link
-      const links = document.querySelectorAll('.nav-link');
-      const currentPath = window.location.pathname;
-      links.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === currentPath || (currentPath.startsWith(href) && href !== '/')) {
-          link.classList.add('active');
+      const toggle = document.getElementById('menu-toggle');
+      const closeBtn = document.getElementById('drawer-close');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+
+      const setDrawerOpen = (open: boolean) => {
+        toggle?.setAttribute('aria-expanded', String(open));
+        toggle?.classList.toggle('is-open', open);
+        drawer?.classList.toggle('is-open', open);
+        drawer?.setAttribute('aria-hidden', String(!open));
+        backdrop?.classList.toggle('is-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+
+      toggle?.addEventListener('click', () => {
+        const isOpen = drawer?.classList.contains('is-open') ?? false;
+        setDrawerOpen(!isOpen);
+      });
+
+      closeBtn?.addEventListener('click', () => setDrawerOpen(false));
+      backdrop?.addEventListener('click', () => setDrawerOpen(false));
+
+      drawer?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
+          setDrawerOpen(false);
         }
       });
     </script>
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: var(--radius-control);
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 2000;
+  }
+
+  .skip-link:focus {
+    left: 12px;
+  }
+
+  /* Clean Sticky Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+    gap: 24px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--slate);
+    padding: 8px 0;
+    position: relative;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--navy);
+  }
+
+  .nav-link.active {
+    font-weight: 600;
+  }
+
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--accent);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .header-phone {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .header-phone:hover {
+    color: var(--accent);
+  }
+
+  /* Mobile Toggle */
+  .mobile-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+
+  .mobile-toggle .bar {
+    width: 20px;
+    height: 1.5px;
+    background-color: var(--navy);
+    transition: transform 0.22s var(--ease), opacity 0.18s var(--ease);
+  }
+
+  .mobile-toggle.is-open .bar-1 {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .mobile-toggle.is-open .bar-2 {
+    opacity: 0;
+  }
+
+  .mobile-toggle.is-open .bar-3 {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* Mobile Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(7, 21, 41, 0.48);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s var(--ease), visibility 0.22s var(--ease);
+  }
+
+  .drawer-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(330px, 88vw);
+    background-color: #ffffff;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.26s var(--ease);
+    overflow-y: auto;
+  }
+
+  .mobile-drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .drawer-close {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  .drawer-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px;
+  }
+
+  .drawer-link {
+    padding: 14px 4px;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--navy);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .drawer-link:last-child {
+    border-bottom: none;
+  }
+
+  .drawer-link.active {
+    color: var(--accent);
+  }
+
+  .drawer-footer {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid var(--rule);
+    background-color: var(--surface);
+  }
+
+  .drawer-cta {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .drawer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+  }
+
+  .drawer-contact a {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .drawer-contact span {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: var(--navy-deep);
+    color: #ffffff;
+    padding: 80px 0 36px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 0.8fr 1.25fr;
+    gap: 48px;
+    padding-bottom: 52px;
+  }
+
+  .footer-description {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.74);
+    line-height: 1.7;
+    margin: 20px 0 22px;
+    max-width: 390px;
+  }
+
+  .footer-quote {
+    border-left: 2px solid var(--accent-light);
+    padding-left: 16px;
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.6;
+    max-width: 400px;
+  }
+
+  .footer-col h5 {
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    margin-bottom: 18px;
+    letter-spacing: 0;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .footer-col a {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .footer-col a:hover {
+    color: #ffffff;
+  }
+
+  .footer-address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-address p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.76);
+    line-height: 1.55;
+  }
+
+  .footer-address a {
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule-dark);
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.56);
+  }
+
+  .footer-bottom p {
+    color: rgba(255, 255, 255, 0.56);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-bottom-links a:hover {
+    color: #ffffff;
+  }
+
+  @media (max-width: 1120px) {
+    .header-phone {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .header-inner {
+      height: 66px;
+    }
+    .desktop-nav {
+      display: none;
+    }
+    .mobile-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .header-cta {
+      display: none;
+    }
+    .site-footer {
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+    }
+  }
+</style>
